@@ -5,6 +5,7 @@ import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Work from '@/components/Work';
 import Experience from '@/components/Experience';
+import Certifications from '@/components/Certifications';
 import Impact from '@/components/Impact';
 import Contact from '@/components/Contact';
 
@@ -29,10 +30,13 @@ export default function Home() {
       {/* 4.5 Experience: Unified Path */}
       <Experience />
 
-      {/* 4.6 Production Impact (Achievements) */}
+      {/* 4.6 Certifications: Verified Credential Archive */}
+      <Certifications />
+
+      {/* 4.7 Production Impact (Achievements) */}
       <Impact />
 
-      {/* 4.7 Contact & Footer */}
+      {/* 4.8 Contact & Footer */}
       <Contact />
     </main>
   );

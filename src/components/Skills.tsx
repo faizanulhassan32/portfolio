@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { periodicSkills, SkillElement, categoryTones } from '@/lib/data';
+import { BrandIcon, hasSkillIcon } from '@/components/BrandIcons';
 import { Sparkles, Info } from 'lucide-react';
 
 const categories = [
@@ -112,7 +113,7 @@ export default function Skills() {
                         : 'opacity-15 pointer-events-none cursor-default'
                     }`}
                   >
-                    {/* Top: Atomic Number & Brand Color Accent Dot */}
+                    {/* Top: Atomic Number */}
                     <div className="flex items-center justify-between w-full text-[9px] font-mono">
                       <span
                         style={{ color: tone.subtleText }}
@@ -120,17 +121,15 @@ export default function Skills() {
                       >
                         {String(skill.number).padStart(2, '0')}
                       </span>
-                      <span
-                        className="w-1.5 h-1.5 rounded-full shadow-xs"
-                        style={{ backgroundColor: skill.brandColor }}
-                      />
                     </div>
 
-                    {/* Center: 2-Letter Symbol */}
-                    <div className="my-auto text-center w-full">
-                      <span className="font-display text-lg sm:text-xl font-bold tracking-tight">
-                        {skill.symbol}
-                      </span>
+                    {/* Center: Technology icon, or full name when no matching mark exists */}
+                    <div className="my-auto flex w-full items-center justify-center text-center">
+                      <BrandIcon
+                        symbol={skill.symbol}
+                        name={skill.name}
+                        className="h-8 w-8 sm:h-9 sm:w-9"
+                      />
                     </div>
 
                     {/* Bottom: Name */}
@@ -162,14 +161,20 @@ export default function Skills() {
                 <div className="flex items-center gap-4">
                   {/* Selected skill symbol */}
                   <div
-                    className="w-14 h-14 rounded-2xl bg-paper border border-line flex items-center justify-center p-3 relative shadow-inner"
+                    className={`rounded-2xl bg-paper border border-line flex items-center justify-center relative shadow-inner text-ink ${
+                      hasSkillIcon(selectedSkill.symbol)
+                        ? 'w-14 h-14 p-3'
+                        : 'min-h-14 min-w-[72px] max-w-[104px] px-2 py-1'
+                    }`}
                     style={{
                       boxShadow: `0 0 20px -4px ${selectedSkill.brandColor}35`,
                     }}
                   >
-                    <span className="font-display text-xl font-bold text-ink">
-                      {selectedSkill.symbol}
-                    </span>
+                    <BrandIcon
+                      symbol={selectedSkill.symbol}
+                      name={selectedSkill.name}
+                      className="h-8 w-8"
+                    />
                   </div>
 
                   <div>

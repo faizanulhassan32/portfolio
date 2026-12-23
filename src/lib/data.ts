@@ -52,11 +52,25 @@ export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
+  logo?: string;
+  logoBackground?: 'dark';
   period: string;
   location?: string;
   type: 'work' | 'education';
   highlights: string[];
   techStack: string[];
+}
+
+export interface Certification {
+  id: string;
+  name: string;
+  archiveName: string;
+  provider: string;
+  providerInitial: string;
+  issued: string;
+  verifyUrl: string;
+  skills: string[];
+  accent: string;
 }
 
 export const personalInfo: PersonalInfo = {
@@ -179,6 +193,7 @@ export const experienceTimeline: ExperienceItem[] = [
     id: "exp-xperion",
     role: "AI Full Stack Developer",
     company: "Xperion - Agentic Dream",
+    logo: "/company-logos/xperion.png",
     period: "January 2026 – August 2026",
     type: "work",
     highlights: [
@@ -207,6 +222,8 @@ export const experienceTimeline: ExperienceItem[] = [
     id: "exp-quest",
     role: "AI Backend Engineer",
     company: "Quest",
+    logo: "/company-logos/quest.png",
+    logoBackground: "dark",
     period: "July 2024 – December 2025",
     type: "work",
     highlights: [
@@ -241,6 +258,7 @@ export const experienceTimeline: ExperienceItem[] = [
     id: "exp-codeaza",
     role: "Python Backend Developer",
     company: "Codeaza Technologies",
+    logo: "/company-logos/codeaza.webp",
     period: "July 2023 – June 2024",
     type: "work",
     highlights: [
@@ -265,6 +283,7 @@ export const experienceTimeline: ExperienceItem[] = [
     id: "exp-education",
     role: "Bachelor of Science in Computer Science",
     company: "FAST-NUCES, Islamabad",
+    logo: "/company-logos/fast.png",
     period: "September 2019 – June 2023",
     type: "education",
     highlights: [
@@ -283,6 +302,103 @@ export const experienceTimeline: ExperienceItem[] = [
       "Distributed Systems",
       "Computer Networks",
     ],
+  },
+];
+
+export const certificationsData: Certification[] = [
+  {
+    id: 'databricks-agent-fundamentals',
+    name: 'Academy Accreditation - AI Agent Fundamentals',
+    archiveName: 'AI Agent Fundamentals',
+    provider: 'Databricks',
+    providerInitial: 'DB',
+    issued: 'November 2026',
+    verifyUrl: 'https://credentials.databricks.com/40fd18bb-a699-49a6-9dee-b413091195ba',
+    skills: [
+      'AI Agents',
+      'Agent Workflows',
+      'Multi-Agent Systems',
+      'Generative AI',
+      'Large Language Models (LLM)',
+    ],
+    accent: '#FF3621',
+  },
+  {
+    id: 'databricks-genai',
+    name: 'Academy Accreditation - Generative AI Fundamentals',
+    archiveName: 'Generative AI Fundamentals',
+    provider: 'Databricks',
+    providerInitial: 'DB',
+    issued: 'November 2026',
+    verifyUrl: 'https://credentials.databricks.com/96a20705-5207-4866-b4ae-34250013807a',
+    skills: [
+      'Generative AI',
+      'Large Language Models (LLM)',
+      'Retrieval-Augmented Generation (RAG)',
+      'Prompt Engineering',
+      'LLM Evaluation',
+    ],
+    accent: '#FF3621',
+  },
+  {
+    id: 'anthropic-claude-api',
+    name: 'Claude Academy: Building with the Claude API',
+    archiveName: 'Building with the Claude API',
+    provider: 'Anthropic',
+    providerInitial: 'AI',
+    issued: 'November 2026',
+    verifyUrl: 'https://academy.claude.com/verify/d8a759dc941907523852e7fddba6908f',
+    skills: [
+      'Claude API',
+      'Generative AI',
+      'Large Language Models (LLM)',
+      'Prompt Engineering',
+      'API Design & Integration',
+    ],
+    accent: '#D97757',
+  },
+  {
+    id: 'anthropic-claude-code',
+    name: 'Claude Academy: Claude Code in action',
+    archiveName: 'Claude Code in action',
+    provider: 'Anthropic',
+    providerInitial: 'AI',
+    issued: 'October 2026',
+    verifyUrl: 'https://academy.claude.com/verify/7b9d4344aa2008d19ee6c7d26a812b97',
+    skills: ['Claude Code', 'AI-Assisted Software Development'],
+    accent: '#D97757',
+  },
+  {
+    id: 'anthropic-bedrock',
+    name: 'Claude Academy: Claude with Amazon Bedrock',
+    archiveName: 'Claude with Amazon Bedrock',
+    provider: 'Anthropic',
+    providerInitial: 'AI',
+    issued: 'October 2026',
+    verifyUrl: 'https://academy.claude.com/verify/c67c079b7d34c4f019399f411dec2a79',
+    skills: [
+      'Generative AI',
+      'AWS Bedrock',
+      'Large Language Models (LLM)',
+      'API Design & Integration',
+    ],
+    accent: '#D97757',
+  },
+  {
+    id: 'anthropic-mcp',
+    name: 'Claude Academy: Introduction to Model Context Protocol',
+    archiveName: 'Introduction to Model Context Protocol',
+    provider: 'Anthropic',
+    providerInitial: 'AI',
+    issued: 'October 2026',
+    verifyUrl: 'https://academy.claude.com/verify/a3ea72b125901b15806fb0f7f6a8f145',
+    skills: [
+      'Model Context Protocol (MCP)',
+      'AI Agents',
+      'Generative AI',
+      'API Design & Integration',
+    ],
+    accent: '#D97757',
   },
 ];
 
@@ -653,20 +769,9 @@ export const periodicSkills: SkillElement[] = [
     brandColor: "#3178C6",
     realWorldUse: "Engineered DreamIT and Pod Journey frontends with end-to-end type safety.",
   },
-  {
-    number: 4,
-    symbol: "Sq",
-    name: "SQL",
-    category: "Languages",
-    groupName: "Core Languages",
-    description: "Relational database querying, schema design, indexing, and complex analytical aggregations.",
-    brandColor: "#CC292B",
-    realWorldUse: "Authored performant queries, migrations, and role-based policies on PostgreSQL & MySQL.",
-  },
-
   // Frameworks & Libraries
   {
-    number: 5,
+    number: 4,
     symbol: "Fa",
     name: "FastAPI",
     category: "Frameworks & Libraries",
@@ -676,7 +781,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Built the AI Courtroom Hearing Portal backend handling real-time audio ingestion and WebSockets.",
   },
   {
-    number: 6,
+    number: 5,
     symbol: "Fk",
     name: "Flask",
     category: "Frameworks & Libraries",
@@ -686,7 +791,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Engineered microservice backends for sentiment analytics at Codeaza Technologies.",
   },
   {
-    number: 7,
+    number: 6,
     symbol: "Nd",
     name: "Node.js",
     category: "Frameworks & Libraries",
@@ -696,7 +801,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Built backend server logic and integration connectors across platforms.",
   },
   {
-    number: 8,
+    number: 7,
     symbol: "Rc",
     name: "React",
     category: "Frameworks & Libraries",
@@ -706,7 +811,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Constructed the DreamIT enterprise platform UI and Pod Journey Kaizen dashboard.",
   },
   {
-    number: 9,
+    number: 8,
     symbol: "Pd",
     name: "Pydantic",
     category: "Frameworks & Libraries",
@@ -716,7 +821,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Validated request payloads, structured LLM outputs, and agent tool arguments with typed schemas.",
   },
   {
-    number: 10,
+    number: 9,
     symbol: "Lc",
     name: "LangChain",
     category: "Frameworks & Libraries",
@@ -726,7 +831,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Developed RAG retrieval chains and document QA across production applications.",
   },
   {
-    number: 11,
+    number: 10,
     symbol: "Lg",
     name: "LangGraph",
     category: "Frameworks & Libraries",
@@ -736,8 +841,8 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Engineered the Multi-Agent HR Copilot and Multi-Hop Agentic RAG system with stateful node graphs.",
   },
   {
-    number: 12,
-    symbol: "Dc",
+    number: 11,
+    symbol: "Dl",
     name: "Docling",
     category: "Frameworks & Libraries",
     groupName: "Document Parsing Library",
@@ -748,7 +853,7 @@ export const periodicSkills: SkillElement[] = [
 
   // AI & LLMs
   {
-    number: 13,
+    number: 12,
     symbol: "Oa",
     name: "OpenAI",
     category: "AI & LLMs",
@@ -758,7 +863,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Integrated GPT models for intent classification and tool execution in production agents.",
   },
   {
-    number: 14,
+    number: 13,
     symbol: "Cl",
     name: "Anthropic Claude",
     category: "AI & LLMs",
@@ -768,7 +873,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Utilized in the AI Courtroom Hearing Portal for document summarization and newsletter generation.",
   },
   {
-    number: 15,
+    number: 14,
     symbol: "Gm",
     name: "Google Gemini",
     category: "AI & LLMs",
@@ -778,7 +883,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Processed multimodal legal proceeding streams and meeting analysis.",
   },
   {
-    number: 16,
+    number: 15,
     symbol: "Br",
     name: "AWS Bedrock",
     category: "AI & LLMs",
@@ -788,7 +893,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Powered DreamIT's automated candidate screening and interview scheduling pipeline.",
   },
   {
-    number: 17,
+    number: 16,
     symbol: "Ol",
     name: "Ollama",
     category: "AI & LLMs",
@@ -798,7 +903,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Run high-volume academic document evaluations locally without external API bills.",
   },
   {
-    number: 18,
+    number: 17,
     symbol: "Dg",
     name: "Deepgram",
     category: "AI & LLMs",
@@ -808,7 +913,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Automated speaker-identified courtroom hearing transcription across 10 daily sessions.",
   },
   {
-    number: 19,
+    number: 18,
     symbol: "Ph",
     name: "Arize Phoenix",
     category: "AI & LLMs",
@@ -818,7 +923,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Deployed self-hosted Phoenix on Dokploy to trace Bedrock hiring pipeline decisions.",
   },
   {
-    number: 20,
+    number: 19,
     symbol: "Ls",
     name: "LangSmith",
     category: "AI & LLMs",
@@ -827,10 +932,30 @@ export const periodicSkills: SkillElement[] = [
     brandColor: "#2563EB",
     realWorldUse: "Traced multi-hop LangGraph execution paths and isolated agent session contexts.",
   },
+  {
+    number: 20,
+    symbol: "Rg",
+    name: "RAG Systems",
+    category: "AI & LLMs",
+    groupName: "Retrieval Architecture",
+    description: "Grounds language-model responses in retrieved knowledge from indexed documents and data sources.",
+    brandColor: "#4B5563",
+    realWorldUse: "Built production RAG bots with multi-hop retrieval to improve answer completeness and accuracy.",
+  },
+  {
+    number: 21,
+    symbol: "Ag",
+    name: "AI Agents",
+    category: "AI & LLMs",
+    groupName: "Agentic Systems",
+    description: "LLM-driven workflows that reason, use tools, and coordinate specialized tasks across agentic systems.",
+    brandColor: "#4B5563",
+    realWorldUse: "Built LangGraph multi-agent workflows for hiring automation, exam registration, and multi-hop question answering.",
+  },
 
   // Databases
   {
-    number: 21,
+    number: 22,
     symbol: "Pg",
     name: "PostgreSQL",
     category: "Databases",
@@ -840,7 +965,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Primary transactional data store for courtroom records, hearing metadata, and user accounts.",
   },
   {
-    number: 22,
+    number: 23,
     symbol: "My",
     name: "MySQL",
     category: "Databases",
@@ -850,7 +975,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Structured storage for school management and student administrative workflows.",
   },
   {
-    number: 23,
+    number: 24,
     symbol: "Mg",
     name: "MongoDB",
     category: "Databases",
@@ -860,7 +985,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Stored heterogeneous review payloads and scraped web data at Codeaza.",
   },
   {
-    number: 24,
+    number: 25,
     symbol: "Sb",
     name: "Supabase",
     category: "Databases",
@@ -870,7 +995,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Core backend for DreamIT and Pod Journey, managing auth, RBAC, and storage.",
   },
   {
-    number: 25,
+    number: 26,
     symbol: "Es",
     name: "Elasticsearch",
     category: "Databases",
@@ -880,7 +1005,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Centralized enterprise search platform indexing multi-source web corpora.",
   },
   {
-    number: 26,
+    number: 27,
     symbol: "Cr",
     name: "ChromaDB",
     category: "Databases",
@@ -890,7 +1015,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Stored HotpotQA multi-hop embeddings for agentic question-answering pipelines.",
   },
   {
-    number: 27,
+    number: 28,
     symbol: "Pn",
     name: "Pinecone",
     category: "Databases",
@@ -902,7 +1027,7 @@ export const periodicSkills: SkillElement[] = [
 
   // Cloud & DevOps
   {
-    number: 28,
+    number: 29,
     symbol: "Aw",
     name: "AWS",
     category: "Cloud & DevOps",
@@ -912,7 +1037,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Hosted Bedrock foundation models, media storage, and compute environments.",
   },
   {
-    number: 29,
+    number: 30,
     symbol: "Gc",
     name: "Google Cloud Platform",
     category: "Cloud & DevOps",
@@ -922,7 +1047,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Utilized for cloud compute and Google AI service integrations.",
   },
   {
-    number: 30,
+    number: 31,
     symbol: "Do",
     name: "DigitalOcean",
     category: "Cloud & DevOps",
@@ -932,7 +1057,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Provisioned cost-efficient VPS environments for client staging and production.",
   },
   {
-    number: 31,
+    number: 32,
     symbol: "Dk",
     name: "Dokploy",
     category: "Cloud & DevOps",
@@ -942,7 +1067,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Managed deployment of DreamIT, Pod Journey, and Arize Phoenix observability.",
   },
   {
-    number: 32,
+    number: 33,
     symbol: "Dc",
     name: "Docker",
     category: "Cloud & DevOps",
@@ -952,7 +1077,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Containerized microservice APIs, ChromaDB, and search engines for reproducible deployments.",
   },
   {
-    number: 33,
+    number: 34,
     symbol: "Ci",
     name: "CI/CD",
     category: "Cloud & DevOps",
@@ -962,7 +1087,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Configured automated test and build pipelines across production repositories.",
   },
   {
-    number: 34,
+    number: 35,
     symbol: "Gh",
     name: "Git & GitHub",
     category: "Cloud & DevOps",
@@ -974,7 +1099,7 @@ export const periodicSkills: SkillElement[] = [
 
   // Tools & Technologies
   {
-    number: 35,
+    number: 36,
     symbol: "N8",
     name: "n8n",
     category: "Architecture & Tools",
@@ -984,7 +1109,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Engineered automated RAG document ingestion and vector sync workflows.",
   },
   {
-    number: 36,
+    number: 37,
     symbol: "Ws",
     name: "WebSockets",
     category: "Architecture & Tools",
@@ -994,7 +1119,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Streamed real-time hearing processing stages and status to the courtroom frontend.",
   },
   {
-    number: 37,
+    number: 38,
     symbol: "Ra",
     name: "REST APIs",
     category: "Architecture & Tools",
@@ -1004,7 +1129,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Built and integrated REST endpoints across FastAPI, Flask, and full-stack applications.",
   },
   {
-    number: 38,
+    number: 39,
     symbol: "Mq",
     name: "RabbitMQ",
     category: "Architecture & Tools",
@@ -1014,7 +1139,7 @@ export const periodicSkills: SkillElement[] = [
     realWorldUse: "Decoupled review ingestion queues and heavy transcription tasks from web servers.",
   },
   {
-    number: 39,
+    number: 40,
     symbol: "Ms",
     name: "Microservices",
     category: "Architecture & Tools",
@@ -1022,6 +1147,26 @@ export const periodicSkills: SkillElement[] = [
     description: "Modular service architecture ensuring decoupled scaling, resilience, and fast iterations.",
     brandColor: "#4B5563",
     realWorldUse: "Refactored monolithic ingestion into decoupled microservices for high hearing volumes.",
+  },
+  {
+    number: 41,
+    symbol: "Cc",
+    name: "Claude Code",
+    category: "Architecture & Tools",
+    groupName: "AI-assisted Development",
+    description: "Anthropic's agentic coding tool for exploring codebases and building software from the terminal.",
+    brandColor: "#D97757",
+    realWorldUse: "Used for AI-assisted software development, codebase exploration, and implementation.",
+  },
+  {
+    number: 42,
+    symbol: "Cu",
+    name: "Cursor",
+    category: "Architecture & Tools",
+    groupName: "AI-assisted Development",
+    description: "AI-powered code editor with codebase-aware assistance and agentic development workflows.",
+    brandColor: "#4B5563",
+    realWorldUse: "Used for codebase-aware assistance and implementation across full-stack projects.",
   },
 ];
 
@@ -1031,6 +1176,7 @@ export const navigationLinks = [
   { id: "skills", label: "Skills", href: "#skills" },
   { id: "work", label: "Work", href: "#work" },
   { id: "experience", label: "Experience", href: "#experience" },
+  { id: "certifications", label: "Credentials", href: "#certifications" },
   { id: "impact", label: "Impact", href: "#impact" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];

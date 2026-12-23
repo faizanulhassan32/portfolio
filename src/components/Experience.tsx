@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { experienceTimeline } from '@/lib/data';
+import { publicAssetPath } from '@/lib/publicAssetPath';
 import { Briefcase, GraduationCap } from 'lucide-react';
 
 export default function Experience() {
@@ -116,13 +118,30 @@ export default function Experience() {
                       }`}
                     >
                       {/* Header Row */}
-                      <div className="border-b border-line pb-4 mb-5">
-                        <div className="font-mono text-xs text-mute font-medium">
-                          {item.company}
+                      <div className="flex items-center gap-3 border-b border-line pb-4 mb-5">
+                        {item.logo && (
+                          <div
+                            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-line/70 p-1.5 ${
+                              item.logoBackground === 'dark' ? 'bg-ink' : 'bg-white'
+                            }`}
+                          >
+                            <Image
+                              src={publicAssetPath(item.logo)}
+                              alt={`${item.company} logo`}
+                              width={48}
+                              height={48}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <div className="font-mono text-xs text-mute font-medium">
+                            {item.company}
+                          </div>
+                          <h3 className="heading-display text-xl sm:text-2xl font-bold text-ink mt-1">
+                            {item.role}
+                          </h3>
                         </div>
-                        <h3 className="heading-display text-xl sm:text-2xl font-bold text-ink mt-1">
-                          {item.role}
-                        </h3>
                       </div>
 
                       {/* Experience highlights */}
